@@ -1,84 +1,45 @@
-/* Please ❤ this if you like it! */
+/* Base: your original script (from Ivan Grozdic's portfolio pen). Theme switch from his menu pen. */
+(function ($) { "use strict";
+  var body = $("body"), root = document.documentElement, opener = null;
 
+  // Page cursors
+  var cursors = $("#cursor, #cursor2, #cursor3"), rings = $("#cursor2, #cursor3");
+  $(document).on("mousemove", function (e) { cursors.css({ left: e.clientX, top: e.clientY }); });
+  $(".hover-target").on("mouseenter", function () { rings.addClass("hover"); })
+                    .on("mouseleave", function () { rings.removeClass("hover"); });
 
-(function($) { "use strict";
-		
-	//Page cursors
+  // About, Contact, Resume panels
+  $(".panel").prop("inert", true);
+  function close() {
+    body.removeClass("about-on contact-on wildlife-on");
+    rings.removeClass("hover");
+    $(".panel").prop("inert", true);
+    $(".hero-section").prop("inert", false);
+    if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+  }
+  $("[data-open]").on("click", function () {
+    var id = $(this).data("open");
+    opener = this;
+    rings.removeClass("hover");
+    $("#" + id).prop("inert", false).find(".scroll").scrollTop(0);
+    $(".hero-section").prop("inert", true);
+    body.addClass(id + "-on");
+  });
+  $(".close-x").on("click", close);
+  $(document).on("keydown", function (e) { if (e.key === "Escape") close(); });
 
-    document.getElementsByTagName("body")[0].addEventListener("mousemove", function(n) {
-        t.style.left = n.clientX + "px", 
-		t.style.top = n.clientY + "px", 
-		e.style.left = n.clientX + "px", 
-		e.style.top = n.clientY + "px", 
-		i.style.left = n.clientX + "px", 
-		i.style.top = n.clientY + "px"
-    });
-    var t = document.getElementById("cursor"),
-        e = document.getElementById("cursor2"),
-        i = document.getElementById("cursor3");
-    function n(t) {
-        e.classList.add("hover"), i.classList.add("hover")
-    }
-    function s(t) {
-        e.classList.remove("hover"), i.classList.remove("hover")
-    }
-    s();
-    for (var r = document.querySelectorAll(".hover-target"), a = r.length - 1; a >= 0; a--) {
-        o(r[a])
-    }
-    function o(t) {
-        t.addEventListener("mouseover", n), t.addEventListener("mouseout", s)
-    }
+  // Light / dark switch
+  function paint() {
+    var dark = !$(root).hasClass("light");
+    $("#switch").toggleClass("switched", dark).attr("aria-pressed", dark);
+  }
+  $("#switch").on("click", function () {
+    $(root).toggleClass("light");
+    try { localStorage.setItem("theme", $(root).hasClass("light") ? "light" : "dark"); } catch (e) {}
+    paint();
+  });
+  paint();
 
-	
-	//About page
-	
-	$(".about-text").on('click', function () {
-		$("body").addClass("about-on");
-	});
-	$(".about-close").on('click', function () {
-		$("body").removeClass("about-on");
-	});
-
-	
-	//Contact page
-	
-	$(".contact-text").on('click', function () {
-		$("body").addClass("contact-on");
-	});
-	$(".contact-close").on('click', function () {
-		$("body").removeClass("contact-on");
-	});
-
-	
-	//Travel portfolio page
-	
-	$(".travel").on('click', function () {
-		$("body").addClass("travel-on");
-	});
-	$(".travel-close").on('click', function () {
-		$("body").removeClass("travel-on");
-	});
-
-	
-	//Wildlife portfolio page
-	
-	$(".wildlife").on('click', function () {
-		$("body").addClass("wildlife-on");
-	});
-	$(".wildlife-close").on('click', function () {
-		$("body").removeClass("wildlife-on");
-	});
-
-	
-	//Nature portfolio page
-	
-	$(".nature").on('click', function () {
-		$("body").addClass("nature-on");
-	});
-	$(".nature-close").on('click', function () {
-		$("body").removeClass("nature-on");
-	});
-
-	
+  // Entrance animation
+  setTimeout(function () { body.removeClass("hero-anime"); }, 100);
 })(jQuery);
