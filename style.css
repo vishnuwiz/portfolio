@@ -18,7 +18,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus{outline:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 /* No box around the hero buttons when focus returns to them after closing a panel */
-.resume-link:focus,.resume-link:focus-visible,.resume-link:active,.side:focus,.side:focus-visible,.side:active{outline:0;box-shadow:none}
+a,button,[data-open],.close-x,.hover-target,.mail,.social a{-webkit-tap-highlight-color:transparent}
+a:focus,a:focus-visible,a:active,button:focus,button:focus-visible,button:active,[data-open]:focus,[data-open]:focus-visible,.close-x:focus,.close-x:focus-visible,.hover-target:focus,.hover-target:focus-visible{outline:0!important;box-shadow:none!important}
 ::selection{color:#c4c3ca;background:#000}
 
 /* Cursor (original) */
@@ -87,7 +88,7 @@ body.wildlife-on .wildlife-section{top:0;visibility:visible;transition-delay:.4s
 .close-x:hover{transform:rotate(90deg)}
 body.about-on #switch,body.contact-on #switch,body.wildlife-on #switch{transition-delay:0s}
 
-.photo{width:190px;height:260px;object-fit:cover;border-radius:4px;box-shadow:-15px 20px 8px 0 rgba(0,0,0,.1),0 6px 20px rgba(0,0,0,.15)}
+.photo{width:190px;height:260px;object-fit:cover;object-position:center 25%;border-radius:4px;box-shadow:-15px 20px 8px 0 rgba(0,0,0,.1),0 6px 20px rgba(0,0,0,.15)}
 .mail{font-size:clamp(18px,4vw,32px);font-weight:900;letter-spacing:1px;color:var(--text);overflow-wrap:anywhere}
 .mail:hover{color:var(--accent)}
 .social a{display:inline-block;margin:0 8px;font-weight:600;letter-spacing:1px;color:var(--accent)}
