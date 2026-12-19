@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus{outline:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 /* No box around the hero buttons when focus returns to them after closing a panel */
-.resume-link:focus,.resume-link:focus-visible,.side:focus,.side:focus-visible{outline:0;box-shadow:none}
+.resume-link:focus,.resume-link:focus-visible,.resume-link:active,.side:focus,.side:focus-visible,.side:active{outline:0;box-shadow:none}
 ::selection{color:#c4c3ca;background:#000}
 
 /* Cursor (original) */
