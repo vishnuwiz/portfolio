@@ -61,7 +61,6 @@ h1{font-size:clamp(44px,7vw,110px);line-height:1;font-weight:900;margin-bottom:1
 .resume-link:hover::after{opacity:1;bottom:8px}
 .dl{display:inline-block;padding:9px 24px;border:1px solid currentColor;border-radius:30px;font-size:13px;font-weight:600;letter-spacing:1px;color:inherit;opacity:.85;transition:opacity .2s,background-color .2s,color .2s}
 .dl:hover{opacity:1;background:var(--text);color:var(--bg)}
-.dl-wrap{margin-top:-6px}
 .side{position:absolute;top:50%;z-index:2;font-size:17px;font-weight:700;letter-spacing:2px;writing-mode:vertical-rl;transform:translateY(-50%)}
 .side::before{top:50%;left:-22px;margin-top:-5px;transform:rotate(135deg)}
 .side:hover::before{opacity:1;left:-28px}
@@ -73,7 +72,6 @@ h1{font-size:clamp(44px,7vw,110px);line-height:1;font-weight:900;margin-bottom:1
 .section-center>:nth-child(2){transition-delay:.1s}
 .section-center>:nth-child(3){transition-delay:.2s}
 .section-center>:nth-child(4){transition-delay:.3s}
-.section-center>:nth-child(5){transition-delay:.4s}
 .hero-anime .section-center>*{opacity:0;translate:0 30px}
 .hero-anime .side{opacity:0}
 
