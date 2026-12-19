@@ -29,9 +29,7 @@ a:focus,a:focus-visible,a:active,button:focus,button:focus-visible,button:active
 .cursor2,.cursor3{width:36px;height:36px;z-index:99998}
 .cursor2{border:2px solid #fff}
 .cursor2.hover,.cursor3.hover{transform:scale(2) translate(-25%,-25%);border:none}
-/* Bubble extras: a faint ring that trails behind, and a ring that pops on click */
-.cursor3{border:1px solid #fff;opacity:.4;transition:all .7s ease-out}
-.cursor3.hover{opacity:0}
+/* Bubble extra: a ring that pops on click */
 .cursor2::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0}
 .cursor2.pop::after{animation:bubble-pop .55s ease-out}
 @keyframes bubble-pop{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
