@@ -11,7 +11,7 @@
 <link rel="icon" href="images/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="vendor/bootstrap.min.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.className='light'}catch(e){}</script>
 </head>
 <body class="hero-anime">
@@ -37,18 +37,40 @@
 
 <section class="panel about-section" id="about" aria-label="About">
   <button type="button" class="close-x hover-target" aria-label="Close"></button>
-  <div class="scroll"><div class="container text-center">
-    <img class="photo" src="images/vishnu.jpg?v=2" alt="Portrait of Vishnu CS">
-    <div class="row justify-content-center"><div class="col-lg-8 mt-4">
-      <p>Experienced Accountant with a sharp eye for financial detail and a proven track record managing transactions for diverse companies. Expertise in maintaining accurate records, handling accounts payable/receivable, and ensuring compliance with accounting principles. Proficient in Zoho Payroll, Books, People, QuickBooks Online, and Office 365. Adept at financial analysis, audits, and tax compliance. Dedicated to precise record-keeping and financial excellence, with a background in team management and a comprehensive skill set that includes analytical tools and Generally Accepted Accounting Principles (GAAP).</p>
-      <ul class="stats">
-        <li><strong><span data-count="years">8</span>+</strong>years in accounting</li>
-        <li><strong data-count="tools">6</strong>accounting tools</li>
-        <li><strong data-count="languages">4</strong>languages</li>
-        <li id="stat-companies" hidden><strong data-count="companies">0</strong>companies handled</li>
-      </ul>
-      <p class="sign">Vishnu Cs</p>
-    </div></div>
+  <div class="scroll"><div class="container">
+    <div class="about-grid">
+      <aside class="about-id">
+        <img class="photo" src="images/vishnu.jpg?v=2" alt="Portrait of Vishnu CS">
+        <p class="sign">Vishnu Cs</p>
+        <p class="org">Accountant · MBA, Finance<br>Ernakulam, Kerala</p>
+      </aside>
+      <div>
+        <p class="when">About me</p>
+        <h2>I keep the books <em>accurate</em>, and the numbers useful.</h2>
+        <p>I'm an accountant with a sharp eye for financial detail and a proven track record managing transactions for diverse companies, with a background in team management.</p>
+        <p class="org">I work to Generally Accepted Accounting Principles (GAAP), in Zoho Books, Payroll and People, QuickBooks Online, Tally ERP9 and Office 365.</p>
+        <div class="statement">
+          <div class="statement-head"><span>Statement of experience</span><span id="as-at"></span></div>
+          <dl>
+            <div><dt>Years in accounting</dt><dd><span data-count="years">8</span>+</dd></div>
+            <div><dt>Accounting tools</dt><dd data-count="tools">6</dd></div>
+            <div><dt>Languages spoken</dt><dd data-count="languages">4</dd></div>
+            <div id="stat-companies" hidden><dt>Companies handled</dt><dd data-count="companies">0</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <h5>What I do</h5>
+    <ul class="does">
+      <li><h4>Daily books</h4><p>Accurate records, general ledger, accounts payable and receivable.</p></li>
+      <li><h4>Month end</h4><p>Bank reconciliations, financial analysis and statements.</p></li>
+      <li><h4>Payroll &amp; tax</h4><p>Salaries, deductions and tax compliance.</p></li>
+      <li><h4>Audits</h4><p>Checking the records and resolving discrepancies.</p></li>
+    </ul>
+    <div class="text-center mt-4">
+      <button type="button" class="dl hover-target" data-go="wildlife">See my resume</button>
+      <button type="button" class="dl hover-target" data-go="work">Work with me</button>
+    </div>
   </div></div>
 </section>
 
@@ -116,7 +138,7 @@
 <div class="cursor3" id="cursor3"></div>
 
 <script src="vendor/jquery.min.js"></script>
-<script src="config.js?v=8"></script>
-<script src="script.js?v=8"></script>
+<script src="config.js?v=10"></script>
+<script src="script.js?v=10"></script>
 </body>
 </html>

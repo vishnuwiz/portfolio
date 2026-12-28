@@ -29,6 +29,7 @@
   }, 0);
   var figures = { years: Math.floor(months / 12), tools: $("#tool-chips span").length,
     languages: $("#language-chips span").length, companies: parseInt(site.companiesHandled, 10) || 0 };
+  $("#as-at").text("as at " + now.toLocaleDateString("en-IN", { month: "short", year: "numeric" }));
   if (figures.companies) $("#stat-companies").prop("hidden", false);
   $("[data-count]").each(function () { $(this).text(figures[$(this).data("count")]); });
   function countUp(panel) {
@@ -51,28 +52,48 @@
   $(document).on("mousemove", function (e) { cursors.css({ left: e.clientX, top: e.clientY }); });
   $(".hover-target").on("mouseenter", function () { rings.addClass("hover"); })
                     .on("mouseleave", function () { rings.removeClass("hover"); });
-  // Ledger burst on click: small rupee signs and figures fly out
+  // Ledger cursor effects: a burst on click and a trail while dragging
   var marks = ["₹", "₹", "₹", "1", "5", "+1", "100", "%"];
+  var canAnimate = !still && !!document.body.animate;
+  function mark() { return marks[Math.floor(Math.random() * marks.length)]; }
+  function coin(x, y, text, dx, dy) {
+    var el = document.createElement("span");
+    el.className = "coin";
+    el.setAttribute("aria-hidden", "true");
+    el.textContent = text;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    document.body.appendChild(el);
+    el.animate([
+      { transform: "translate(-50%,-50%) scale(.6)", opacity: 1 },
+      { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(1)", opacity: 0 }
+    ], { duration: 650, easing: "ease-out", fill: "forwards" }).onfinish = function () { el.remove(); };
+  }
   $(document).on("click", function (e) {
     var click = e.originalEvent;
-    if (still || !click || !click.detail || !document.body.animate) return; // detail 0 = keyboard "click"
+    if (!canAnimate || !click || !click.detail) return; // detail 0 = keyboard "click"
     for (var i = 0; i < 7; i++) {
-      var m = document.createElement("span");
-      m.className = "coin";
-      m.setAttribute("aria-hidden", "true");
-      m.textContent = i ? marks[Math.floor(Math.random() * marks.length)] : "₹";
-      m.style.left = e.clientX + "px";
-      m.style.top = e.clientY + "px";
-      document.body.appendChild(m);
       var angle = (i / 7) * Math.PI * 2 + Math.random() * 0.6, far = 28 + Math.random() * 30;
-      m.animate([
-        { transform: "translate(-50%,-50%) scale(.6)", opacity: 1 },
-        { transform: "translate(calc(-50% + " + Math.cos(angle) * far + "px), calc(-50% + " + (Math.sin(angle) * far - 14) + "px)) scale(1)", opacity: 0 }
-      ], { duration: 650, easing: "ease-out", fill: "forwards" }).onfinish = (function (el) {
-        return function () { el.remove(); };
-      })(m);
+      coin(e.clientX, e.clientY, i ? mark() : "₹", Math.cos(angle) * far, Math.sin(angle) * far - 14);
     }
   });
+
+  var last = null; // where the latest trail symbol was dropped; null when not dragging
+  document.addEventListener("pointerdown", function (e) {
+    if (canAnimate && e.isPrimary && e.button === 0) last = { x: e.clientX, y: e.clientY };
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!last || !e.isPrimary) return;
+    if (e.pointerType === "mouse" && !(e.buttons & 1)) { last = null; return; } // released outside the window
+    if (Math.hypot(e.clientX - last.x, e.clientY - last.y) < 22) return;
+    last = { x: e.clientX, y: e.clientY };
+    coin(last.x, last.y, mark(), Math.random() * 24 - 12, 14 + Math.random() * 18);
+  });
+  ["pointerup", "pointercancel"].forEach(function (type) {
+    document.addEventListener(type, function () { last = null; });
+  });
+  // Stop the browser's own link/image dragging from cutting the trail off
+  document.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
   // Slide-in panels
   $(".panel").prop("inert", true);
@@ -95,6 +116,11 @@
   }
   $("[data-open]").on("click", function () { open($(this).data("open"), this); });
   $(".close-x").on("click", close);
+  // Buttons inside a panel that jump to another one; focus later returns to the home screen button
+  $("[data-go]").on("click", function () {
+    var id = $(this).data("go");
+    open(id, document.querySelector('[data-open="' + id + '"]'));
+  });
 
   // Keyboard shortcuts
   var keys = { r: "wildlife", a: "about", c: "contact" };
