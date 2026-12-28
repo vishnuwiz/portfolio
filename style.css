@@ -29,7 +29,8 @@ a:focus,a:focus-visible,a:active,button:focus,button:focus-visible,button:active
 .cursor2,.cursor3{width:36px;height:36px;z-index:99998}
 .cursor2{border:2px solid #fff}
 .cursor2.hover,.cursor3.hover{transform:scale(2) translate(-25%,-25%);border:none}
-/* Ledger burst on click */
+/* Ledger cursor effects. The home screen does not select text or scroll, so dragging there only draws the trail. */
+.hero-section{-webkit-user-select:none;user-select:none;touch-action:pinch-zoom}
 .coin{position:fixed;z-index:99999;pointer-events:none;font-size:14px;font-weight:600;line-height:1;color:var(--accent);white-space:nowrap}
 .cursor2.hover{background:#fff}
 @media (max-width:1200px),(hover:none){.cursor,.cursor2,.cursor3{display:none}}
