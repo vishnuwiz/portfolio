@@ -29,6 +29,7 @@
   }, 0);
   var figures = { years: Math.floor(months / 12), tools: $("#tool-chips span").length,
     languages: $("#language-chips span").length, companies: parseInt(site.companiesHandled, 10) || 0 };
+  $("#as-at").text("as at " + now.toLocaleDateString("en-IN", { month: "short", year: "numeric" }));
   if (figures.companies) $("#stat-companies").prop("hidden", false);
   $("[data-count]").each(function () { $(this).text(figures[$(this).data("count")]); });
   function countUp(panel) {
@@ -115,6 +116,11 @@
   }
   $("[data-open]").on("click", function () { open($(this).data("open"), this); });
   $(".close-x").on("click", close);
+  // Buttons inside a panel that jump to another one; focus later returns to the home screen button
+  $("[data-go]").on("click", function () {
+    var id = $(this).data("go");
+    open(id, document.querySelector('[data-open="' + id + '"]'));
+  });
 
   // Keyboard shortcuts
   var keys = { r: "wildlife", a: "about", c: "contact" };
