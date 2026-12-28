@@ -1,0 +1,18 @@
+@font-face{font-family:'Poppins';font-weight:300;font-display:swap;src:url(../fonts/poppins-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(../fonts/poppins-latin-700-normal.woff2) format('woff2')}
+:root{--bg:#1f2029;--text:#fff;--muted:#c4c3ca;--line:rgba(255,255,255,.12);--accent:#a78bd0}
+html.light{--bg:#f7f5fb;--text:#212112;--muted:#4b4a57;--line:rgba(31,32,41,.12);--accent:#6b4f96}
+body{margin:0;background:var(--bg);color:var(--text);font:300 16px/1.75 'Poppins',sans-serif}
+main{max-width:680px;margin:0 auto;padding:32px 20px 64px}
+a{color:var(--accent)}
+nav{font-size:14px;margin-bottom:32px}
+nav a{margin-right:18px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 8px}
+h2{font-size:20px;margin:32px 0 8px}
+li{margin-bottom:6px}
+.date,.foot{font-size:13px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+.list{list-style:none;padding:0}
+.list li{border-bottom:1px solid var(--line);padding:16px 0}
+.list p{margin:4px 0 0;color:var(--muted);font-size:14px}
+@media print{:root,html.light{--bg:#fff;--text:#111;--muted:#333;--accent:#4b3570}nav{display:none}}

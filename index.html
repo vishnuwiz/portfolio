@@ -3,10 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vishnu CS - Resume</title>
+<title>Vishnu CS - Accountant in Ernakulam, Kerala</title>
 <meta name="description" content="Vishnu CS, Accountant in Ernakulam, Kerala. Experience, skills and contact.">
+<link rel="canonical" href="https://vishnuwiz.github.io/portfolio/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f2029">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="vendor/bootstrap.min.css">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.className='light'}catch(e){}</script>
 </head>
 <body class="hero-anime">
@@ -22,6 +27,12 @@
     <div class="tagline">MBA · QuickBooks · Zoho Books · Office 365 · Tally ERP9</div>
     <button type="button" class="resume-link hover-target" data-open="wildlife">Resume</button>
   </div>
+  <nav class="more" aria-label="More">
+    <button type="button" class="hover-target" data-open="work">Work with me</button>
+    <button type="button" class="hover-target" data-open="templates">Free templates</button>
+    <a class="hover-target" href="notes/">Notes</a>
+  </nav>
+  <p class="keys" aria-hidden="true"><kbd>R</kbd> Resume <kbd>A</kbd> About <kbd>C</kbd> Contact <kbd>T</kbd> Theme</p>
 </main>
 
 <section class="panel about-section" id="about" aria-label="About">
@@ -30,6 +41,12 @@
     <img class="photo" src="images/vishnu.jpg?v=2" alt="Portrait of Vishnu CS">
     <div class="row justify-content-center"><div class="col-lg-8 mt-4">
       <p>Experienced Accountant with a sharp eye for financial detail and a proven track record managing transactions for diverse companies. Expertise in maintaining accurate records, handling accounts payable/receivable, and ensuring compliance with accounting principles. Proficient in Zoho Payroll, Books, People, QuickBooks Online, and Office 365. Adept at financial analysis, audits, and tax compliance. Dedicated to precise record-keeping and financial excellence, with a background in team management and a comprehensive skill set that includes analytical tools and Generally Accepted Accounting Principles (GAAP).</p>
+      <ul class="stats">
+        <li><strong><span data-count="years">8</span>+</strong>years in accounting</li>
+        <li><strong data-count="tools">6</strong>accounting tools</li>
+        <li><strong data-count="languages">4</strong>languages</li>
+        <li id="stat-companies" hidden><strong data-count="companies">0</strong>companies handled</li>
+      </ul>
       <p class="sign">Vishnu Cs</p>
     </div></div>
   </div></div>
@@ -51,6 +68,10 @@
 <section class="panel wildlife-section" id="wildlife" aria-label="Resume">
   <button type="button" class="close-x hover-target" aria-label="Close"></button>
   <div class="scroll"><div class="container"><div class="row justify-content-center"><div class="col-lg-9">
+    <header class="print-head">
+      <h1>Vishnu CS</h1>
+      <p>Accountant · Ernakulam, Kerala, India<br>its.vishnu@icloud.com · linkedin.com/in/vishnu-cs · vishnuwiz.github.io/portfolio</p>
+    </header>
     <h3 class="text-center">Resume</h3>
     <div class="text-center mt-3"><a class="dl hover-target" href="Vishnu-CS-Resume.pdf" download="Vishnu-CS-Resume.pdf">Download PDF</a></div>
     <h5>Experience</h5>
@@ -60,11 +81,33 @@
     <h5>Skills</h5>
     <div class="chips"><span class="hover-target">Budgeting &amp; Forecasting</span><span class="hover-target">Account Management</span><span class="hover-target">Problem Solving</span><span class="hover-target">GAAP</span><span class="hover-target">Accounts Payable</span><span class="hover-target">Accounts Receivable</span><span class="hover-target">Bank Reconciliation</span><span class="hover-target">Payroll</span><span class="hover-target">Financial Analysis</span><span class="hover-target">Team Management</span></div>
     <h5>Tools</h5>
-    <div class="chips"><span class="hover-target">QuickBooks Online</span><span class="hover-target">Zoho Books</span><span class="hover-target">Zoho Payroll</span><span class="hover-target">Zoho People</span><span class="hover-target">Tally ERP9</span><span class="hover-target">Office 365</span></div>
+    <div class="chips" id="tool-chips"><span class="hover-target">QuickBooks Online</span><span class="hover-target">Zoho Books</span><span class="hover-target">Zoho Payroll</span><span class="hover-target">Zoho People</span><span class="hover-target">Tally ERP9</span><span class="hover-target">Office 365</span></div>
     <h5>Certifications</h5>
-    <div class="chips"><span class="hover-target">Excel: PivotTables for Beginners</span><span class="hover-target">HTML Fundamentals</span></div>
+    <div class="badges" id="badges"></div>
     <h5>Languages</h5>
-    <div class="chips"><span class="hover-target">Malayalam · Native</span><span class="hover-target">English · Full professional</span><span class="hover-target">Tamil · Full professional</span><span class="hover-target">Hindi · Professional working</span></div>
+    <div class="chips" id="language-chips"><span class="hover-target">Malayalam · Native</span><span class="hover-target">English · Full professional</span><span class="hover-target">Tamil · Full professional</span><span class="hover-target">Hindi · Professional working</span></div>
+  </div></div></div></div>
+</section>
+
+<section class="panel sheet" id="work" aria-label="Work with me">
+  <button type="button" class="close-x hover-target" aria-label="Close"></button>
+  <div class="scroll"><div class="container"><div class="row justify-content-center"><div class="col-lg-9">
+    <h3 class="text-center">Work with me</h3>
+    <p class="text-center org">Freelance support for small businesses. Pick what you need and book a short call.</p>
+    <div class="row mt-4" id="services"></div>
+    <div class="text-center mt-3"><a class="dl hover-target" id="book" href="mailto:its.vishnu@icloud.com">Request a call</a></div>
+  </div></div></div></div>
+</section>
+
+<section class="panel sheet" id="templates" aria-label="Free templates">
+  <button type="button" class="close-x hover-target" aria-label="Close"></button>
+  <div class="scroll"><div class="container"><div class="row justify-content-center"><div class="col-lg-9">
+    <h3 class="text-center">Free templates</h3>
+    <p class="text-center org">Free to download and adapt for your own books.</p>
+    <div class="row mt-4">
+      <div class="col-md-6 mb-3"><div class="card-x"><div class="when">Excel</div><h4>Bank reconciliation</h4><p class="org">Reconciliation statement that calculates the difference, with a step-by-step checklist.</p><a class="dl hover-target" href="templates/bank-reconciliation.xlsx" download>Download</a></div></div>
+      <div class="col-md-6 mb-3"><div class="card-x"><div class="when">Excel</div><h4>Monthly close checklist</h4><p class="org">21 month-end tasks with owner, status and a progress figure.</p><a class="dl hover-target" href="templates/monthly-close-checklist.xlsx" download>Download</a></div></div>
+    </div>
   </div></div></div></div>
 </section>
 
@@ -73,6 +116,7 @@
 <div class="cursor3" id="cursor3"></div>
 
 <script src="vendor/jquery.min.js"></script>
-<script src="script.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

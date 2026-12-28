@@ -29,10 +29,8 @@ a:focus,a:focus-visible,a:active,button:focus,button:focus-visible,button:active
 .cursor2,.cursor3{width:36px;height:36px;z-index:99998}
 .cursor2{border:2px solid #fff}
 .cursor2.hover,.cursor3.hover{transform:scale(2) translate(-25%,-25%);border:none}
-/* Bubble extra: a ring that pops on click */
-.cursor2::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0}
-.cursor2.pop::after{animation:bubble-pop .55s ease-out}
-@keyframes bubble-pop{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
+/* Ledger burst on click */
+.coin{position:fixed;z-index:99999;pointer-events:none;font-size:14px;font-weight:600;line-height:1;color:var(--accent);white-space:nowrap}
 .cursor2.hover{background:#fff}
 @media (max-width:1200px),(hover:none){.cursor,.cursor2,.cursor3{display:none}}
 
@@ -76,23 +74,23 @@ h1{font-size:clamp(44px,7vw,110px);line-height:1;font-weight:900;margin-bottom:1
 .hero-anime .side{opacity:0}
 
 body.about-on .hero-section,body.contact-on .hero-section{transform:scale(.75);transition-delay:0s}
-body.wildlife-on .hero-section{transform:rotateX(-10deg);transition-delay:0s}
+body.wildlife-on .hero-section,body.work-on .hero-section,body.templates-on .hero-section{transform:rotateX(-10deg);transition-delay:0s}
 
 /* Panels */
 .panel{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;background:var(--bg);z-index:30;visibility:hidden;
   transition:transform .3s linear,top .3s linear,visibility 0s linear .3s,background-color .3s linear}
 .about-section{transform:translateX(-100%)}
 .contact-section{transform:translateX(100%)}
-.wildlife-section{top:100%}
+.wildlife-section,.sheet{top:100%}
 body.about-on .about-section,body.contact-on .contact-section{transform:translateX(0);visibility:visible;transition-delay:.4s}
-body.wildlife-on .wildlife-section{top:0;visibility:visible;transition-delay:.4s}
+body.wildlife-on .wildlife-section,body.work-on #work,body.templates-on #templates{top:0;visibility:visible;transition-delay:.4s}
 .scroll{height:100%;overflow-y:auto;display:flex;flex-direction:column;padding:80px 0 50px}
 .scroll>.container{margin-top:auto;margin-bottom:auto;flex-shrink:0}
 .close-x{position:absolute;top:20px;right:24px;width:34px;height:34px;z-index:11;transition:transform .2s linear}
 .close-x::before,.close-x::after{content:'';position:absolute;top:16px;left:3px;width:28px;height:2px;background:var(--text);transform:rotate(45deg)}
 .close-x::after{transform:rotate(-45deg)}
 .close-x:hover{transform:rotate(90deg)}
-body.about-on #switch,body.contact-on #switch,body.wildlife-on #switch{transition-delay:0s}
+body.about-on #switch,body.contact-on #switch,body.wildlife-on #switch,body.work-on #switch,body.templates-on #switch{transition-delay:0s}
 
 .photo{width:190px;height:260px;object-fit:cover;object-position:center 25%;border-radius:4px;box-shadow:-15px 20px 8px 0 rgba(0,0,0,.1),0 6px 20px rgba(0,0,0,.15)}
 .mail{font-size:clamp(18px,4vw,32px);font-weight:900;letter-spacing:1px;color:var(--text);overflow-wrap:anywhere}
@@ -113,9 +111,58 @@ h4{font-size:18px;font-weight:600;margin:4px 0}
 .job ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
 .chips span{display:inline-block;margin:0 8px 10px 0;padding:7px 15px;border:1px solid var(--line);border-radius:30px;background:var(--card);font-size:13px;font-weight:500}
 
+/* Bottom links and shortcut hint */
+.more{position:absolute;left:0;right:0;bottom:48px;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;padding:0 16px;font-size:13px;font-weight:600;letter-spacing:1px;transition:opacity .5s ease .4s}
+.more a{color:inherit;text-decoration:none}
+.more>*{opacity:.8}.more>:hover{opacity:1;color:var(--accent)}
+.keys{display:none;position:absolute;left:0;right:0;bottom:14px;z-index:2;margin:0;text-align:center;font-size:11px;color:var(--muted)}
+.keys kbd{margin:0 3px 0 10px;padding:1px 6px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--text);box-shadow:none;font-size:11px}
+@media (hover:hover) and (pointer:fine){.keys{display:block}}
+.hero-anime .more{opacity:0}
+
+/* Count-up figures, prices, certificate badges */
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;list-style:none;padding:0;margin:24px 0;font-size:12px;letter-spacing:1px;color:var(--muted)}
+.stats strong{display:block;font-size:36px;font-weight:700;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.stats li[hidden]{display:none}
+.price{font-weight:600;color:var(--accent)}
+.card-x .dl{margin-top:4px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge-x{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font-size:13px;font-weight:500}
+.badge-x b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--bg)}
+.badge-x em{font-style:normal;font-size:12px;color:var(--accent)}
+a.badge-x:hover{color:var(--text);text-decoration:none;border-color:var(--accent)}
+.print-head{display:none}
+
 @media (max-width:600px){
   .about-text{left:14px}.contact-text{right:14px}
   .tagline{font-size:11px}.dancing{font-size:22px}
   h3{font-size:32px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important}}
+
+/* Printing gives the resume only */
+@media print{
+  @page{size:A4;margin:14mm}
+  :root,html.light{--bg:#fff;--text:#111;--muted:#333;--card:#fff;--line:#ccc;--accent:#4b3570}
+  html,body{overflow:visible!important;height:auto!important;min-width:0!important;perspective:none!important;background:#fff!important;font-size:12px;line-height:1.35}
+  body>*:not(#wildlife){display:none!important}
+  #wildlife{position:static!important;visibility:visible!important;height:auto!important;transform:none!important}
+  #wildlife .scroll{display:block;height:auto;overflow:visible;padding:0}
+  #wildlife .container,#wildlife .col-lg-9{max-width:100%!important;min-width:0!important;flex:0 0 100%;padding:0;margin:0}
+  #wildlife .row{margin:0}
+  #wildlife .close-x,#wildlife h3,#wildlife .dl{display:none!important}
+  .print-head{display:block;border-bottom:2px solid var(--accent);margin-bottom:8px}
+  .print-head h1{font-size:28px;margin:0 0 4px}
+  .print-head p{margin:0 0 8px}
+  h5{margin:10px 0 5px;break-after:avoid}
+  h4{font-size:13px;margin:2px 0}
+  .org,.job ul{font-size:12px}
+  .timeline{border:0;padding:0}
+  .job,.card-x{break-inside:avoid;border:0;padding:0;margin-bottom:8px;box-shadow:none!important;transform:none!important}
+  .job::before{display:none}
+  .job ul{margin-top:2px}
+  #wildlife .col-md-6{flex:0 0 50%;max-width:50%;padding:0 8px 0 0;margin-bottom:0!important}
+  .chips span,.badge-x{margin:0 4px 4px 0;padding:2px 9px;font-size:11px}
+  .badges{gap:0}
+  .badge-x b,.badge-x em{display:none}
+}
